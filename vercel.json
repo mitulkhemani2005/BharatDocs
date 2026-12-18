@@ -16,7 +16,7 @@
     "frontend": {
       "root": "frontend",
       "framework": "nextjs",
-      "buildCommand": "npm run build:web"
+      "buildCommand": "npm run build:vercel"
     }
   },
   "rewrites": [

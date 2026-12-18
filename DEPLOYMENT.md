@@ -18,6 +18,8 @@ The site runs on port 3000 by default. Configure HTTPS and your chosen domain at
 
 Import the repository with its root directory set to the repository root so Vercel can read `vercel.json`.
 
+Vercel runs `npm run build:vercel` for the Next.js service, producing the standard `.next` output directory. Local web builds continue to use `.next-web`.
+
 | Service | Framework | Public routing |
 | --- | --- | --- |
 | `frontend` | Next.js | All website paths, including the homepage, legal pages and static assets |

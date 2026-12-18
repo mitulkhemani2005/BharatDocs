@@ -1,10 +1,11 @@
 /** @type {import('next').NextConfig} */
 const isDesktopBuild = process.env.BHARATDOCS_DESKTOP_BUILD === "1"
+const isVercelBuild = process.env.BHARATDOCS_VERCEL_BUILD === "1" || process.env.VERCEL === "1"
 
 const nextConfig = {
-  // Next's static export uses .next for its intermediate build. Keep the
-  // public website's runnable production build in its own directory.
-  ...(isDesktopBuild ? { output: "export", distDir: ".next-desktop", assetPrefix: "./" } : { distDir: ".next-web" }),
+  // Local web builds are isolated from the desktop export's intermediate files.
+  // Vercel's Next.js builder expects its production artifacts at .next.
+  ...(isDesktopBuild ? { output: "export", distDir: ".next-desktop", assetPrefix: "./" } : { distDir: isVercelBuild ? ".next" : ".next-web" }),
 }
 
 export default nextConfig
