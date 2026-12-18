@@ -1,0 +1,11 @@
+# Local artifacts are built from source for each Vercel deployment.
+/.build/
+/release/
+/models/
+/tmp/
+/output/
+/uploads/
+/frontend/.next-web/
+/frontend/.next-desktop/
+/frontend/out/
+/desktop/dist/

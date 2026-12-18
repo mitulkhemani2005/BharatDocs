@@ -1,5 +1,6 @@
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 
@@ -18,5 +19,7 @@ def user_documents_root():
     configured = os.environ.get("BHARATDOCS_DOCUMENTS")
     if configured:
         return Path(configured).expanduser().resolve()
+    if os.environ.get("VERCEL") == "1":
+        return Path(tempfile.gettempdir()) / "BharatDocs"
     documents = Path.home() / "Documents"
     return documents / "BharatDocs"

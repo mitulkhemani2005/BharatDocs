@@ -14,6 +14,19 @@ npm run start
 
 The site runs on port 3000 by default. Configure HTTPS and your chosen domain at your hosting provider. Release details are refreshed every five minutes, with a known published installer as a fallback if GitHub is unavailable. All download buttons point directly to GitHub's Windows `.exe` release asset. The product film and images are served from the website's `public/marketing` directory.
 
+## Vercel Services
+
+Import the repository with its root directory set to the repository root so Vercel can read `vercel.json`.
+
+| Service | Framework | Public routing |
+| --- | --- | --- |
+| `frontend` | Next.js | All website paths, including the homepage, legal pages and static assets |
+| `app` | FastAPI | Internal service |
+
+The FastAPI service prepares the translation model and OCR data during its build. The product website retrieves release information from GitHub Releases and has no dependency on the FastAPI service, so a service binding is unnecessary. The desktop installer continues to use its locally bundled API.
+
+Install Python and Node.js dependencies and run `npx vercel@latest dev --local` from the repository root to test the services without linking a Vercel project. For Vercel deployments, FastAPI uses temporary storage under `/tmp/BharatDocs` unless `BHARATDOCS_DOCUMENTS` is explicitly configured. This storage is instance-local and temporary. Keep conversion internal until persistent shared document and configuration storage is available and the conversion workflow is compatible with Vercel's function request and response limits.
+
 ## Docker Compose
 
 Install Docker Desktop or Docker Engine with Compose. Copy `.env.example` to `.env`, then run:

@@ -3,6 +3,7 @@ uploads/
 /tmp/
 .venv/
 .model-venv/
+.vercel/
 .env
 .env.*
 !.env.example
