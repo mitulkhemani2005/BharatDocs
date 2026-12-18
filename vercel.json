@@ -4,7 +4,6 @@
     "app": {
       "root": ".",
       "framework": "fastapi",
-      "runtime": "python3.13",
       "entrypoint": "backend.main:app",
       "buildCommand": "python scripts/prepare_offline_model.py && python scripts/prepare_ocr_data.py",
       "functions": {

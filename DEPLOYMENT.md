@@ -23,7 +23,7 @@ Import the repository with its root directory set to the repository root so Verc
 | `frontend` | Next.js | All website paths, including the homepage, legal pages and static assets |
 | `app` | FastAPI | Internal service |
 
-The FastAPI service prepares the translation model and OCR data during its build. The product website retrieves release information from GitHub Releases and has no dependency on the FastAPI service, so a service binding is unnecessary. The desktop installer continues to use its locally bundled API.
+Vercel selects the Python runtime from the FastAPI framework preset and the version specified in `.python-version`. The FastAPI service prepares the translation model and OCR data during its build. The product website retrieves release information from GitHub Releases and has no dependency on the FastAPI service, so a service binding is unnecessary. The desktop installer continues to use its locally bundled API.
 
 Install Python and Node.js dependencies and run `npx vercel@latest dev --local` from the repository root to test the services without linking a Vercel project. For Vercel deployments, FastAPI uses temporary storage under `/tmp/BharatDocs` unless `BHARATDOCS_DOCUMENTS` is explicitly configured. This storage is instance-local and temporary. Keep conversion internal until persistent shared document and configuration storage is available and the conversion workflow is compatible with Vercel's function request and response limits.
 
