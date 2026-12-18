@@ -8,6 +8,7 @@ __pycache__
 *.tsbuildinfo
 frontend/node_modules
 frontend/.next
+frontend/.next-web
 frontend/.next-desktop
 desktop/node_modules
 models

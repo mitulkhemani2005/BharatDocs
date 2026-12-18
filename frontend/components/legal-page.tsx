@@ -11,7 +11,7 @@ export default function LegalPage({ title, children }: { title: string; children
             <img src={process.env.NEXT_PUBLIC_DESKTOP_APP === "1" ? "./brand-mark.svg" : "/brand-mark.svg"} alt="" className="size-9 rounded-lg" />
             <span className="font-semibold tracking-tight text-slate-950">BharatDocs</span>
           </Link>
-          <Link href={legalHref("")} className="text-sm font-medium text-slate-600 hover:text-slate-950">Back to app</Link>
+          <Link href={legalHref("")} className="text-sm font-medium text-slate-600 hover:text-slate-950">{process.env.NEXT_PUBLIC_DESKTOP_APP === "1" ? "Back to app" : "Back to home"}</Link>
         </header>
 
         <article className="flex-1 py-10 sm:py-14">

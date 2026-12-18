@@ -11,6 +11,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Notice">
       <section>
         <h2>1. Who handles your data</h2>
+        <p>The public BharatDocs website provides product information and links to Windows installers hosted on GitHub Releases. It does not accept document uploads. The website host and GitHub may process routine connection information when you visit or download files.</p>
         <p>BharatDocs is software that can run on your computer or be hosted as a website and API. For the desktop app, you control the computer and its stored files. For a hosted website, the operator of that deployment controls the API server and its storage. If you self-host BharatDocs, you or your organization are the operator.</p>
       </section>
       <section>

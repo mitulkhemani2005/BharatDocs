@@ -49,7 +49,7 @@ Choose exactly which fields to convert. This example converts the customer name 
 | **Offline OCR fallback** | Uses selectable text first; reads a selected scanned image area only when it has no selectable text. |
 | **Multi-page processing** | Repeats the selected layout across all pages, scaling coordinates to each page size. |
 | **Offline Windows app** | Includes the translation model, OCR data, font, and local backend in the installer. |
-| **Separate website** | Runs a Next.js frontend and FastAPI backend independently of the desktop app. |
+| **Product website** | Introduces BharatDocs, plays the product film, and links directly to the latest published Windows installer. |
 
 The conversion combines a Hindi glossary with IndicXlit spelling for names and addresses. It is designed for document fields; review converted names and amounts before using the output.
 
@@ -93,18 +93,21 @@ Use **Edit / delete** to reopen a saved layout, **Save as new** to copy it, or *
 
 ## Run the website locally
 
-Use **Python 3.10 or newer** and **Node.js 22**. Internet access is needed for initial dependency and model downloads; the prepared backend performs conversion locally.
-
-### 1. Get the project
+Use **Node.js 22** to run the public product website. It retrieves Windows release details from GitHub Releases and does not require the PDF conversion backend.
 
 ```powershell
-git clone --branch v2.0.1 https://github.com/mitulkhemani2005/BharatDocs.git
+git clone https://github.com/mitulkhemani2005/BharatDocs.git
 cd BharatDocs
+cd frontend
+npm ci
+npm run dev
 ```
 
-### 2. Prepare and start the backend
+Open [localhost:3000](http://localhost:3000). For production, run `npm run build:web` followed by `npm run start`.
 
-In the project root:
+### Run the conversion API for development
+
+Use Python 3.10 or newer. From the project root:
 
 ```powershell
 python -m venv .venv
@@ -115,24 +118,7 @@ python scripts/prepare_ocr_data.py
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 5000
 ```
 
-### 3. Start the frontend
-
-Open a second terminal in the project root:
-
-```powershell
-cd frontend
-npm ci
-$env:NEXT_PUBLIC_API_URL = "http://127.0.0.1:5000"
-npm run dev
-```
-
-| Open | Address |
-| --- | --- |
-| Website | [localhost:3000](http://localhost:3000) |
-| API health | [127.0.0.1:5000/health](http://127.0.0.1:5000/health) |
-| API documentation | [127.0.0.1:5000/docs](http://127.0.0.1:5000/docs) |
-
-Keep both terminals running. The API root returns service status; the website is served separately by Next.js.
+The API health endpoint is at [127.0.0.1:5000/health](http://127.0.0.1:5000/health) and the API documentation is at [127.0.0.1:5000/docs](http://127.0.0.1:5000/docs).
 
 ## Where your files and configurations live
 
@@ -149,7 +135,7 @@ BharatDocs/
 
 Input and output copies remain until you remove them. Working uploads can be reused for two hours; expired sessions are pruned when another upload begins. Set `BHARATDOCS_DOCUMENTS` to use a different storage directory.
 
-In a hosted website, these files live on the **API server**, not on the visitor's computer. Configurations are associated with a random key in browser storage. Use the same browser to access them; clearing that storage loses its association with saved configurations. This key is not account authentication. See the [deployment guide](DEPLOYMENT.md) for persistent storage and access controls.
+For private API deployments, these files live on the API server. Configurations are associated with a random owner key. See the [deployment guide](DEPLOYMENT.md) for persistent storage and access controls.
 
 ## Developer guide
 
@@ -177,7 +163,11 @@ tests/               Backend and PDF regression tests
 docs/images/         Screenshots used in this README
 ```
 
-The desktop app packages the frontend with a private loopback API. The website connects to an independently running API. Both use the same PDF conversion services.
+The desktop app packages the conversion interface with a private loopback API. The public website shares the BharatDocs branding and retrieves the latest installer details from GitHub Releases.
+
+### Rebuild the product film
+
+The website includes a 28-second MP4 film made from BharatDocs screenshots with an original instrumental soundtrack. To regenerate the film, poster and WebP screenshots, install Pillow, NumPy and FFmpeg and run `python scripts/build_promo_video.py` from the project root.
 
 ### Build a Windows installer
 
